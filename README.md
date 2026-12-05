@@ -4,7 +4,7 @@
 
 A native Android viewer for source code and text. Open a file or share text from another app, then read it with syntax colors, line numbers, search, diffs, themes, Markdown and JSON previews, and PDF export. Everything runs on the device; the only network use is optional AI analysis of a snippet you preview and send yourself.
 
-`com.TechHurts.CodeFile` · `v26.1205.002` · Android 7.0+ (minSdk 24, targets API 36)
+`com.TechHurts.CodeFile` · `v26.1205.003` · Android 7.0+ (minSdk 24, targets API 36)
 
 CodeFile uses native Android Views and the Sora `CodeEditor` widget. There is **no WebView, browser UI, JavaScript runtime, HTML, or CSS** in the app. TextMate JSON files are grammar data interpreted by a Java highlighting engine.
 

@@ -72,9 +72,9 @@ jobs:
             echo "- \`codefile-$TAG-sha256.txt\`: SHA-256 checksums."
             echo
             echo "Signed with the configured project signing key; builds fail if it is missing."
-            if [ "$TAG" = "v26.1205.002" ]; then
+            if [ "$TAG" = "v26.1205.003" ]; then
               echo
-              echo "This release switches to the shared TTS signing identity. Android cannot update an older differently signed CodeFile installation in place. Preserve app-local settings/data before uninstalling the old build."
+              echo "This release introduces a dedicated CodeFile signing identity. Android cannot update an older differently signed CodeFile installation in place. Preserve app-local settings/data before uninstalling the old build."
             fi
           } > notes.md
           gh release create "$TAG" "${files[@]}" "codefile-$TAG-sha256.txt" \

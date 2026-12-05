@@ -76,3 +76,12 @@ Reproduce with the README build/audit commands. Generated reports/APKs and priva
 - APK SHA-256: `6ae7ba33c9896f70832593e943e7a7b1bb2e941e180eeccde2249386060dd2ec`.
 - AAB SHA-256: `ee91bd7268e9c60b335b7e7f024428af3502a9aea60199c163f5640c430f64a5`.
 - No application feature changes. Older differently signed installations cannot receive an ordinary in-place update; the old local key is preserved privately outside Git.
+
+## v26.1205.003 — dedicated CodeFile key
+
+- Per the owner's updated instruction, generated a new RSA-4096 signing identity solely for CodeFile. Only CodeFile's GitHub secrets were changed; TTS repository configuration is unchanged. Previous keys remain in private, ignored backups.
+- Public certificate SHA-256: `5d20d16ccc4c5bdddc2cdc1c1529afcd3ddbd3246697c9f5bfc3fc9722d42df0`.
+- Full build, 72 Android tests, six signing-gate tests, lint/style and APK/AAB verification passed. No application feature changes.
+- APK SHA-256: `f6322d5b2deb2ad5e4966817bf248c6c4a04d9e3cef288796d3a6db29fa447e9`.
+- AAB SHA-256: `aeb041b904d415c49fbdbaa80147f83a01828476edb346d621dfa53cab7f4595`.
+- Existing differently signed releases (including v26.1205.002) cannot be updated in place. Preserve this dedicated key for all subsequent CodeFile updates.
