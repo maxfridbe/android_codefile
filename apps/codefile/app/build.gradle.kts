@@ -17,8 +17,8 @@ android {
         targetSdk = 36
         // Injected by build.sh from git (commit count / git describe);
         // the defaults only apply to builds outside the build system.
-        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 9785003
-        versionName = findProperty("appVersionName") as String? ?: "v26.1016.003"
+        versionCode = (findProperty("appVersionCode") as String?)?.toInt() ?: 9835001
+        versionName = findProperty("appVersionName") as String? ?: "v26.1205.001"
     }
 
     if (sharedKeystore != null) {

@@ -34,7 +34,8 @@ def main():
     engine = os.environ.get('CONTAINER_ENGINE') or shutil.which('podman') or shutil.which('docker')
     require(engine, 'Podman or Docker required')
     mount = f'{output}:/out:ro' + (',Z' if Path(engine).name == 'podman' else '')
-    container = [engine, 'run', '--rm', '-v', mount, os.environ.get('IMAGE', 'codefile-builder')]
+    jar_mount = f'{jar}:/tools/bundletool.jar:ro' + (',Z' if Path(engine).name == 'podman' else '')
+    container = [engine, 'run', '--rm', '-v', mount, '-v', jar_mount, os.environ.get('IMAGE', 'codefile-builder')]
     android_tools = '/opt/android-sdk/build-tools/35.0.0/'
     with log.open('w') as report:
         def run(args):
@@ -50,9 +51,9 @@ def main():
         for expected in [f"name='{PACKAGE}'", f"versionCode='{code}'", f"versionName='{version}'", "sdkVersion:'24'", "targetSdkVersion:'36'"]:
             require(expected in badging, 'APK metadata mismatch: ' + expected)
         require('application-debuggable' not in badging, 'Debuggable APK')
-        bundle = ['java', '-jar', str(jar)]
-        run(bundle + ['validate', '--bundle=' + str(aab)])
-        manifest = ET.fromstring(run(bundle + ['dump', 'manifest', '--bundle=' + str(aab), '--module=base']))
+        bundle = container + ['java', '-jar', '/tools/bundletool.jar']
+        run(bundle + ['validate', '--bundle=/out/' + aab.name])
+        manifest = ET.fromstring(run(bundle + ['dump', 'manifest', '--bundle=/out/' + aab.name, '--module=base']))
         require(manifest.get('package') == PACKAGE, 'Wrong bundle package')
         require(manifest.get(ANDROID + 'versionCode') == code and manifest.get(ANDROID + 'versionName') == version, 'Wrong bundle version')
         sdk = manifest.find('uses-sdk')
@@ -62,9 +63,9 @@ def main():
         require(app.get(ANDROID + 'allowBackup') == 'false', 'Backup unexpectedly enabled')
         permissions = {node.get(ANDROID + 'name') for node in manifest.findall('uses-permission')}
         require(permissions == {'android.permission.INTERNET', PACKAGE + '.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'}, 'Unexpected permissions')
-        verified = run(['jarsigner', '-J-Duser.language=en', '-verify', str(aab)])
+        verified = run(container + ['jarsigner', '-J-Duser.language=en', '-verify', '/out/' + aab.name])
         require('jar verified.' in verified and 'unsigned entries' not in verified, 'Bundle signature incomplete')
-        certificates = run(['keytool', '-J-Duser.language=en', '-printcert', '-jarfile', str(aab)])
+        certificates = run(container + ['keytool', '-J-Duser.language=en', '-printcert', '-jarfile', '/out/' + aab.name])
         fingerprints = [value.replace(':', '').lower() for value in re.findall(r'SHA256: ([A-Fa-f0-9:]+)', certificates)]
         require(fingerprints == [CERT], 'Unexpected bundle signing identity')
         report.write('PASS: release signatures, identity, SDK, permissions and bundle structure\n')

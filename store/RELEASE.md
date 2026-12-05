@@ -10,7 +10,7 @@ Run `scripts/release-store.sh` using the existing private signing material. It c
 
 The release script also verifies APK/AAB signatures against the existing public certificate fingerprint, package/version/SDK metadata, disabled debugging/backup, expected permissions and official bundle structure. It saves a verification report beside the artifacts. This gate deliberately rejects temporary CI signing keys.
 
-Install official [bundletool 1.18.3](https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar) and set `BUNDLETOOL_JAR` to its path (default `/tmp/codefile-bundletool.jar`). The verifier pins SHA-256 `a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29`. Java/keytool/jarsigner and the builder container must be available. Run `python3 scripts/verify-release.py` to recheck existing artifacts without rebuilding.
+Install official [bundletool 1.18.3](https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar) and set `BUNDLETOOL_JAR` to its path (default `/tmp/codefile-bundletool.jar`). The verifier pins SHA-256 `a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29`. The builder container must be available; its bundled Java/keytool/jarsigner are used, so host JDK tools are not required. Run `python3 scripts/verify-release.py` to recheck existing artifacts without rebuilding.
 
 ## Code and packaging
 

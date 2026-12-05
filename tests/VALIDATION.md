@@ -57,3 +57,12 @@ Reproduce with the README build/audit commands. Generated reports/APKs and priva
 - `scripts/release-store.sh` now requires this verification before reporting success. No application code or artifact bytes changed in this follow-up.
 - Startup benchmark exports device/version information, raw launch output, CSV and median/min/max. A temporary fake adb verified successful-launch aggregation and failed-launch rejection; these are script tests, not device measurements.
 - Shell syntax, Python compilation and git whitespace checks pass. No attached Android device or KVM device is available; actual release/device performance checks remain pending.
+
+## v26.1205.001 — December 5, 2026
+
+- Full debug/release APK and release AAB build passed, including lint, 72 Android unit tests (zero failures/errors/skips) and native style checks.
+- Standalone Java checks passed in the builder JDK: 11 endpoint, 42 GitHub URL, 68 language-sniffer, and 25 patch/JSONC checks.
+- Native-only APK audit, store container audit and official bundle/signature/metadata verification passed. Verification now uses the builder's Java tools, avoiding missing or incompatible host JDK commands.
+- APK SHA-256: `579bc1ad8bc7fc85d46f5a150a78b2a709e158dca46423ca17c747692ea55940`.
+- AAB SHA-256: `26abda328e72761fe6de2060c285d50178986ce9e36071b42e3b3d2c20eb80c3`.
+- This release increments version metadata and fixes verification tooling; application features are unchanged from v26.1016.003. No new device/UI smoke test was performed.
