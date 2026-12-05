@@ -4,7 +4,7 @@
 
 A native Android viewer for source code and text. Open a file or share text from another app, then read it with syntax colors, line numbers, search, diffs, themes, Markdown and JSON previews, and PDF export. Everything runs on the device; the only network use is optional AI analysis of a snippet you preview and send yourself.
 
-`com.TechHurts.CodeFile` · `v26.1205.001` · Android 7.0+ (minSdk 24, targets API 36)
+`com.TechHurts.CodeFile` · `v26.1205.002` · Android 7.0+ (minSdk 24, targets API 36)
 
 CodeFile uses native Android Views and the Sora `CodeEditor` widget. There is **no WebView, browser UI, JavaScript runtime, HTML, or CSS** in the app. TextMate JSON files are grammar data interpreted by a Java highlighting engine.
 
@@ -155,7 +155,7 @@ Pushing a tag that equals `VERSION` publishes a GitHub Release carrying the rele
 git tag "$(cat VERSION)" && git push origin "$(cat VERSION)"
 ```
 
-The workflow refuses a tag that differs from `VERSION`. To publish APKs signed with your own key, add repository secrets `ANDROID_KEYSTORE_B64` (`base64 -w0 keystore/release.keystore`) and `ANDROID_KEYSTORE_PROPERTIES` (the contents of `keystore/keystore.properties`). Without them CI signs with a throwaway key and the release notes say so; such an APK works but later releases cannot update over it.
+The workflow refuses a tag that differs from `VERSION`. To publish APKs signed with your own key, add repository secrets `ANDROID_KEYSTORE_B64` (`base64 -w0 keystore/release.keystore`) and `ANDROID_KEYSTORE_PROPERTIES` (the contents of `keystore/keystore.properties`). Trusted branch builds and tagged releases fail if either secret is missing. Pull requests without secrets may use an ephemeral key for checks, but do not publish releases.
 
 `VERSION` uses `vYY.MMDD.###`; increment the suffix for another release that day. Android versionCode is days since 2000-01-01 × 1000 + suffix. `VERSION_NAME` can override it. Native preparation rejects any browser-runtime asset accidentally added to the APK.
 

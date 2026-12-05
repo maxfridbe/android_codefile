@@ -66,3 +66,13 @@ Reproduce with the README build/audit commands. Generated reports/APKs and priva
 - APK SHA-256: `579bc1ad8bc7fc85d46f5a150a78b2a709e158dca46423ca17c747692ea55940`.
 - AAB SHA-256: `26abda328e72761fe6de2060c285d50178986ce9e36071b42e3b3d2c20eb80c3`.
 - This release increments version metadata and fixes verification tooling; application features are unchanged from v26.1016.003. No new device/UI smoke test was performed.
+
+## v26.1205.002 — shared TTS signing identity
+
+- The signing key transferred from the existing TTS repository secrets matches its published APK certificate: `d447f796cef5ce16446ba4ab6f6ca40120912c8dc285badeff2408d89b43b538`. Both CodeFile repository secrets are configured. Secret values were transferred only through an encrypted artifact; temporary transfer branch, workflow run/artifact and local one-time transfer files were removed.
+- Trusted CI builds require both secrets and an existing key. Six signing-gate tests cover missing/partial/invalid material, PR-only fallback, exact restoration, private permissions and no secret logging. CI also verifies the release APK against the pinned public certificate before uploading it. The prior differently signed APK is rejected by this gate.
+- Sequential full build passed: 72 Android tests, lint/style, 146 standalone Java checks and six signing tests. An initial concurrent-container run hit SELinux relabeling conflicts; rerunning without overlapping workspace mounts passed.
+- APK/AAB native/store audits and official bundle/signature/metadata verification pass with the TTS identity.
+- APK SHA-256: `6ae7ba33c9896f70832593e943e7a7b1bb2e941e180eeccde2249386060dd2ec`.
+- AAB SHA-256: `ee91bd7268e9c60b335b7e7f024428af3502a9aea60199c163f5640c430f64a5`.
+- No application feature changes. Older differently signed installations cannot receive an ordinary in-place update; the old local key is preserved privately outside Git.

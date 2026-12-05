@@ -10,7 +10,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-CERT = '0d2b5acd9d3ef02e17c14bd14122cfa5566b8b3d6d2ec427e00a88606a2dc3b2'
+CERT = (ROOT / 'store/signing-certificate.sha256').read_text().strip()
 BUNDLETOOL_SHA = 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29'
 PACKAGE = 'com.TechHurts.CodeFile'
 ANDROID = '{http://schemas.android.com/apk/res/android}'

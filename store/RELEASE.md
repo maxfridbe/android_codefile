@@ -43,3 +43,9 @@ Install official [bundletool 1.18.3](https://github.com/google/bundletool/releas
 - AI policy scope: https://support.google.com/googleplay/android-developer/answer/14094294
 
 CodeFile is a viewer/productivity tool with optional code analysis, not a general-purpose chatbot. Review the AI policy scope if that positioning or functionality changes; this is not a guarantee of Play approval.
+
+## Signing identity from v26.1205.002
+
+CodeFile uses the same signing certificate as the published TTS runner APK, verified against the source repository's existing signing secrets. The public SHA-256 certificate fingerprint is in `signing-certificate.sha256`. CI checks it before uploading artifacts; trusted builds require both signing secrets and refuse temporary-key fallback. Pull-request builds without secrets remain available for validation only.
+
+Earlier CodeFile releases used other certificates (including temporary CI keys), so Android will not allow an ordinary in-place upgrade from those APKs. Preserve any app-local data/settings before uninstalling an older differently signed installation. The previous local CodeFile key is retained privately, excluded from Git.
