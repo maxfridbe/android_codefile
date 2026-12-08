@@ -85,3 +85,10 @@ Reproduce with the README build/audit commands. Generated reports/APKs and priva
 - APK SHA-256: `f6322d5b2deb2ad5e4966817bf248c6c4a04d9e3cef288796d3a6db29fa447e9`.
 - AAB SHA-256: `aeb041b904d415c49fbdbaa80147f83a01828476edb346d621dfa53cab7f4595`.
 - Existing differently signed releases (including v26.1205.002) cannot be updated in place. Preserve this dedicated key for all subsequent CodeFile updates.
+
+## v26.1208.001 — clean code sharing by default
+
+- Share code now leaves “Include source line numbers” unchecked. Numbered excerpts remain available explicitly; Markdown fences and file attachments keep their existing behavior.
+- A native activity regression test verifies the actual shared text has code without line prefixes, then explicitly enables numbering and verifies the copied excerpt includes them.
+- Full debug/release APK and AAB build, 73 Android tests, lint/style and native/store/signature verification passed with the dedicated CodeFile key.
+- APK SHA-256: `fcc877fa3c63aa41977ce7b8280d5e9c77520358e2fffcb7390e8d54ed5db0ee`.

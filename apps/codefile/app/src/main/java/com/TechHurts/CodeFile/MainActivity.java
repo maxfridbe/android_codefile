@@ -2288,7 +2288,7 @@ public class MainActivity extends Activity {
         end = input(content, "To displayed line", "" + to, false);
     begin.setInputType(2);
     end.setInputType(2);
-    CheckBox numbered = check(content, "Include source line numbers", !name.endsWith(".diff")),
+    CheckBox numbered = check(content, "Include source line numbers", false),
         fenced = check(content, "Markdown code fence", true);
     TextView preview = label("", 12, fg);
     preview.setTypeface(codeFont);

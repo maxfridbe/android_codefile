@@ -357,6 +357,37 @@ public class NativeActivityTest {
   }
 
   @Test
+  public void shareCodeOmitsLineNumbersUnlessExplicitlyEnabled() throws Exception {
+    try (ActivityController<MainActivity> controller =
+        Robolectric.buildActivity(MainActivity.class).setup()) {
+      MainActivity activity = controller.get();
+      View root = activity.getWindow().getDecorView();
+      shadowOf(Looper.getMainLooper()).idle();
+      button(root, "Share").performClick();
+      AlertDialog dialog = (AlertDialog) ShadowDialog.getLatestDialog();
+      View content = dialog.getWindow().getDecorView();
+      CheckBox numbers = find(content, CheckBox.class);
+      assertEquals("Include source line numbers", numbers.getText().toString());
+      assertFalse(numbers.isChecked());
+      button(content, "Share text").performClick();
+      settle(activity, () -> shadowOf(activity).peekNextStartedActivity() != null);
+      Intent chooser = shadowOf(activity).getNextStartedActivity();
+      Intent send = chooser.getParcelableExtra(Intent.EXTRA_INTENT);
+      String shared = send.getStringExtra(Intent.EXTRA_TEXT);
+      assertTrue(shared.contains("class Welcome {"));
+      assertFalse(shared.contains("1 | "));
+      assertFalse(shared.contains("2 | "));
+      numbers.setChecked(true);
+      button(content, "Copy").performClick();
+      ClipboardManager clipboard =
+          (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+      assertTrue(
+          clipboard.getPrimaryClip().getItemAt(0).getText().toString()
+              .contains("2 | class Welcome {"));
+    }
+  }
+
+  @Test
   public void sourceFromShareIntentIsNotExecutable() {
     Intent intent =
         new Intent(Intent.ACTION_SEND)
